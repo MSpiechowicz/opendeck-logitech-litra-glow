@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Litra Glow</title>
+<style>
+  :root { color-scheme: dark; --acc: #ffb547; }
+  body { margin: 0; padding: 10px 12px; font: 13px/1.45 system-ui, sans-serif; color: #e8eaed; background: transparent; }
+  .lbl { color: #9aa0a6; margin: 14px 0 6px; }
+  .lbl:first-child { margin-top: 2px; }
+  .card { background: #1b1d22; border: 1px solid #2a2e36; border-radius: 8px; padding: 9px 11px; }
+  .muted { color: #9aa0a6; }
+  .hint { color: #7d838b; font-size: 12px; margin-top: 6px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn { border: 1px solid #3a3f4b; background: #23262e; color: #e8eaed; border-radius: 6px; padding: 5px 10px; cursor: pointer; font: inherit; }
+  .btn:hover { border-color: var(--acc); }
+  input[type=range] { flex: 1; accent-color: var(--acc); }
+  .light { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid #2a2e36; }
+  .light:first-child { border-top: 0; }
+  .light .serial { color: #7d838b; font-size: 11px; }
+  .state { font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+  .ok { color: #3ddc84; }
+  .warn { color: #ff8a65; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="lbl">Lights this key controls</div>
+  <div class="card">
+    <div id="lights"><span class="muted">Looking for lights…</span></div>
+    <div class="hint">With none ticked, the key controls every connected light.</div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="all">Use these lights on all keys</button><span class="hint ok" id="allMsg"></span></div>
+  </div>
+
+  <div id="stepBox" hidden>
+    <div class="lbl" id="stepLbl">Step per press</div>
+    <div class="card">
+      <div class="row"><input type="range" id="step"><b id="stepVal" style="min-width:58px;text-align:right"></b></div>
+      <div class="hint" id="stepHint"></div>
+    </div>
+  </div>
+
+  <div id="valueBox" hidden>
+    <div class="lbl" id="valueLbl">Value</div>
+    <div class="card">
+      <div class="row"><input type="range" id="value"><b id="valueVal" style="min-width:58px;text-align:right"></b></div>
+      <div class="hint">Pressing the key sets this value and turns the light(s) on.</div>
+    </div>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+let ws = null, uuid = "", action = "", settings = {}, lights = [], touched = 0;
+const kind = () => action.split(".").pop();
+
+// per action: [min, max, step, unit, default, label, hint]
+const STEPS = {
+  briup: [1, 50, 1, "%", 10, "Step per press", "Hold the key to keep changing. Brightening a light that is off turns it on."],
+  bridn: [1, 50, 1, "%", 10, "Step per press", "Hold the key to keep changing."],
+  warmer: [100, 1000, 100, " K", 500, "Step per press", "Hold the key to keep changing. The lights go from 2700 K (warm) to 6500 K (cool)."],
+  cooler: [100, 1000, 100, " K", 500, "Step per press", "Hold the key to keep changing. The lights go from 2700 K (warm) to 6500 K (cool)."],
+  dialbri: [1, 20, 1, "%", 2, "Step per dial click", "Press the dial to turn the light(s) on or off."],
+  dialtemp: [100, 500, 100, " K", 100, "Step per dial click", "Press the dial to turn the light(s) on or off."],
+};
+const VALUES = { setbri: [0, 100, 1, "%", 60, "Brightness"], settemp: [2700, 6500, 100, " K", 4000, "Colour temperature"] };
+
+function sendToPlugin(payload) { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ event: "sendToPlugin", action, context: uuid, payload })); }
+function save(patch) { settings = { ...settings, ...patch }; sendToPlugin({ type: "settings", settings }); }
+
+function setupSliders() {
+  const s = STEPS[kind()], v = VALUES[kind()];
+  $("stepBox").hidden = !s; $("valueBox").hidden = !v;
+  if (s) {
+    const [min, max, st, unit, def, lbl, hint] = s;
+    Object.assign($("step"), { min, max, step: st });
+    $("step").value = settings.step ?? def; $("stepLbl").textContent = lbl; $("stepHint").textContent = hint;
+    $("stepVal").textContent = $("step").value + unit;
+  }
+  if (v) {
+    const [min, max, st, unit, def, lbl] = v;
+    Object.assign($("value"), { min, max, step: st });
+    $("value").value = settings.value ?? def; $("valueLbl").textContent = lbl;
+    $("valueVal").textContent = $("value").value + unit;
+  }
+}
+$("step").addEventListener("input", () => { $("stepVal").textContent = $("step").value + STEPS[kind()][3]; save({ step: Number($("step").value) }); });
+$("value").addEventListener("input", () => { $("valueVal").textContent = $("value").value + VALUES[kind()][3]; save({ value: Number($("value").value) }); });
+
+// ---- lights ----
+function kcolor(k) { // rough colour of the light, for the dot
+  const t = Math.min(1, Math.max(0, (k - 2700) / 3800));
+  const a = [255, 138, 42], b = [156, 196, 255];
+  return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",")})`;
+}
+function renderLights(s) {
+  const chosen = new Set(settings.lights || []);
+  const known = new Set(lights.map((l) => l.serial));
+  const rows = lights.map((l) => `<label class="light">
+      <input type="checkbox" data-serial="${esc(l.serial)}" ${chosen.has(l.serial) ? "checked" : ""}>
+      <span><b>${esc(l.name)}</b><div class="serial">${esc(l.serial)}</div></span>
+      <span class="state">${l.on ? `<span class="dot" style="background:${kcolor(l.kelvin)}"></span>On · ${l.percent}% · ${l.kelvin} K` : '<span class="muted">Off</span>'}</span>
+    </label>`);
+  for (const serial of chosen) if (!known.has(serial)) rows.push(`<label class="light">
+      <input type="checkbox" data-serial="${esc(serial)}" checked>
+      <span><b class="muted">Not connected</b><div class="serial">${esc(serial)}</div></span><span></span></label>`);
+  $("lights").innerHTML = rows.join("") || (s && s.problem
+    ? `<span class="warn">${esc(s.problem)}.</span><div class="hint">Your user needs read/write access to the light's /dev/hidraw device. See the plugin's README (udev rule).</div>`
+    : '<span class="muted">No Litra light connected.</span>');
+}
+$("lights").addEventListener("change", (e) => {
+  touched = Date.now();
+  const boxes = [...$("lights").querySelectorAll("input[type=checkbox]")];
+  save({ lights: boxes.filter((b) => b.checked).map((b) => b.dataset.serial) });
+});
+$("all").addEventListener("click", () => {
+  sendToPlugin({ type: "lightsAll", lights: settings.lights || [] });
+  $("allMsg").textContent = "Done."; setTimeout(() => ($("allMsg").textContent = ""), 2000);
+});
+
+function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
+  uuid = inUUID;
+  let info = {};
+  try { info = typeof inActionInfo === "string" ? JSON.parse(inActionInfo) : inActionInfo || {}; } catch {}
+  action = info.action || "";
+  settings = (info.payload && info.payload.settings) || {};
+  setupSliders();
+  ws = new WebSocket("ws://127.0.0.1:" + inPort);
+  ws.onopen = () => {
+    ws.send(JSON.stringify({ event: inRegisterEvent, uuid: inUUID }));
+    sendToPlugin({ type: "rescan" });
+    sendToPlugin({ type: "status" });
+    setInterval(() => sendToPlugin({ type: "status" }), 1500);
+  };
+  ws.onmessage = (e) => {
+    let m; try { m = JSON.parse(e.data); } catch { return; }
+    if (m.event === "didReceiveSettings" && m.payload && m.payload.settings) { settings = m.payload.settings; setupSliders(); }
+    if (m.event !== "sendToPropertyInspector" || !m.payload || m.payload.type !== "status") return;
+    if (m.payload.settings) settings = { ...m.payload.settings, ...settings };
+    lights = m.payload.lights || [];
+    // don't redraw the list right under a click
+    if (Date.now() - touched > 800) renderLights(m.payload);
+  };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+{
+  "Name": "Litra Glow",
+  "Description": "Control Logitech Litra Glow (and Litra Beam) lights: on, off, toggle, brightness and colour temperature keys, and dials. Keys show the live state of the lights. Linux, native binary, nothing else to install.",
+  "Author": "frogius",
+  "Version": "1.0.0",
+  "Icon": "icon",
+  "Category": "Litra Glow",
+  "CategoryIcon": "icon",
+  "SDKVersion": 2,
+  "CodePaths": {
+    "x86_64-unknown-linux-gnu": "x86_64-unknown-linux-gnu/bin/litraglow",
+    "aarch64-unknown-linux-gnu": "aarch64-unknown-linux-gnu/bin/litraglow"
+  },
+  "CodePathLin": "x86_64-unknown-linux-gnu/bin/litraglow",
+  "Software": {
+    "MinimumVersion": "6.0"
+  },
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "0"
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "Toggle",
+      "UUID": "io.github.mspiechowicz.litraglow.toggle",
+      "Icon": "icons/toggle",
+      "Tooltip": "Turn the light(s) on or off.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "icons/key-toggle",
+          "Title": "",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "pi/inspector.html"
+    },
+    {
+      "Name": "Light On",
+      "UUID": "io.github.mspiechowicz.litraglow.on",
+      "Icon": "icons/on",
+      "Tooltip": "Turn the light(s) on.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "icons/key-on",
+          "Title": "",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "pi/inspector.html"
+    },
+    {
+      "Name": "Light Off",
+      "UUID": "io.github.mspiechowicz.litraglow.off",
+      "Icon": "icons/off",
+      "Tooltip": "Turn the light(s) off.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "icons/key-off",
+          "Title": "",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "pi/inspector.html"
+    },
+    {
+      "Name": "Brightness Up",
+      "UUID": "io.github.mspiechowicz.litraglow.briup",
+      "Icon": "icons/briup",
+      "Tooltip": "Make the light(s) brighter. Hold to keep going.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "icons/key-briup",
+          "Title": "",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "pi/inspector.html"
+    },
+    {
+      "Name": "Brightness Down",
+      "UUID": "io.github.mspiechowicz.litraglow.bridn",
+      "Icon": "icons/bridn",
+      "Tooltip": "Make the light(s) dimmer. Hold to keep going.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "icons/key-bridn",
+          "Title": "",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "pi/inspector.html"
+    },
+    {
+      "Name": "Temperature Down (warmer)",
+      "UUID": "io.github.mspiechowicz.litraglow.warmer",
+      "Icon": "icons/warmer",
+      "Tooltip": "Make the light warmer (lower kelvin). Hold to keep going.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "icons/key-warmer",
+          "Title": "",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "pi/inspector.html"
+    },
+    {
+      "Name": "Temperature Up (cooler)",
+      "UUID": "io.github.mspiechowicz.litraglow.cooler",
+      "Icon": "icons/cooler",
+      "Tooltip": "Make the light cooler (higher kelvin). Hold to keep going.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "icons/key-cooler",
+          "Title": "",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "pi/inspector.html"
+    },
+    {
+      "Name": "Set Brightness",
+      "UUID": "io.github.mspiechowicz.litraglow.setbri",
+      "Icon": "icons/setbri",
+      "Tooltip": "Set the light(s) to one brightness and turn them on.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "icons/key-setbri",
+          "Title": "",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "pi/inspector.html"
+    },
+    {
+      "Name": "Set Temperature",
+      "UUID": "io.github.mspiechowicz.litraglow.settemp",
+      "Icon": "icons/settemp",
+      "Tooltip": "Set the light(s) to one colour temperature and turn them on.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "icons/key-settemp",
+          "Title": "",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "pi/inspector.html"
+    },
+    {
+      "Name": "Brightness Dial",
+      "UUID": "io.github.mspiechowicz.litraglow.dialbri",
+      "Icon": "icons/dialbri",
+      "Tooltip": "Turn to change the brightness, press to turn the light(s) on or off.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "icons/key-dialbri",
+          "Title": "",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "pi/inspector.html"
+    },
+    {
+      "Name": "Temperature Dial",
+      "UUID": "io.github.mspiechowicz.litraglow.dialtemp",
+      "Icon": "icons/dialtemp",
+      "Tooltip": "Turn to change the colour temperature, press to turn the light(s) on or off.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "icons/key-dialtemp",
+          "Title": "",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "pi/inspector.html"
+    }
+  ]
+}

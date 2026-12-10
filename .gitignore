@@ -1,0 +1,3 @@
+dist/
+target/
+*.sdPlugin/*-unknown-linux-gnu/
