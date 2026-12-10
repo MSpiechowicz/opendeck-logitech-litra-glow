@@ -1,5 +1,5 @@
 [package]
-name = "litraglow"
+name = "logitech-litra-glow"
 version = "0.0.0" # the plugin version lives in manifest.json
 edition = "2024"
 license = "GPL-3.0-only"

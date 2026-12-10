@@ -1,10 +1,10 @@
 # opendeck-logitech-litra-glow
 
-**Litra Glow** is a plugin for [OpenDeck](https://github.com/nekename/OpenDeck) that puts your Logitech Litra Glow lights on Stream Deck keys and dials: on, off, toggle, brightness and colour temperature. It runs on Linux as a small native binary built on the [OpenAction API Rust crate](https://github.com/OpenActionAPI/rust). It talks to the lights directly over USB (hidraw), so there is nothing else to install. Litra Beam and Beam LX work too.
+**Logitech Litra Glow** is a plugin for [OpenDeck](https://github.com/nekename/OpenDeck) that puts your Logitech Litra Glow lights on Stream Deck keys and dials: on, off, toggle, brightness and colour temperature. It runs on Linux as a small native binary built on the [OpenAction API Rust crate](https://github.com/OpenActionAPI/rust). It talks to the lights directly over USB (hidraw), so there is nothing else to install. Litra Beam and Beam LX work too.
 
 ![keys: toggle (on), toggle (one of two lights on), brightness up, brightness down, warmer, cooler, set brightness, set temperature, brightness dial, toggle (off), no light](docs/keys.png)
 
-⬇️ **Download ready-to-install zip:** [`LitraGlow.zip`](https://github.com/MSpiechowicz/opendeck-logitech-litra-glow/releases/latest/download/LitraGlow.zip) (always the latest version; release notes and older versions are on the [Releases page](https://github.com/MSpiechowicz/opendeck-logitech-litra-glow/releases/latest)). See [Installation](#installation) below.
+⬇️ **Download ready-to-install zip:** [`LogitechLitraGlow.zip`](https://github.com/MSpiechowicz/opendeck-logitech-litra-glow/releases/latest/download/LogitechLitraGlow.zip) (always the latest version; release notes and older versions are on the [Releases page](https://github.com/MSpiechowicz/opendeck-logitech-litra-glow/releases/latest)). See [Installation](#installation) below.
 
 ## Keys
 
@@ -42,9 +42,9 @@ The plugin finds the lights in `/sys/class/hidraw` (Logitech vendor id `046d`, L
 
 ### Option A: from the zip
 
-1. **Download the zip:** [`LitraGlow.zip`](https://github.com/MSpiechowicz/opendeck-logitech-litra-glow/releases/latest/download/LitraGlow.zip).
+1. **Download the zip:** [`LogitechLitraGlow.zip`](https://github.com/MSpiechowicz/opendeck-logitech-litra-glow/releases/latest/download/LogitechLitraGlow.zip).
 2. **Install it in OpenDeck:** go to **Plugins → Install from file** and pick the downloaded zip. Don't unpack it first.
-3. **Put it on keys:** find the **Litra Glow** category in the action list and drag the keys you want onto your deck. You don't need to restart anything.
+3. **Put it on keys:** find the **Logitech Litra Glow** category in the action list and drag the keys you want onto your deck. You don't need to restart anything.
 
 ### Option B: from source (git clone)
 
@@ -54,17 +54,17 @@ Needs a Rust toolchain ([rustup](https://rustup.rs)).
 git clone https://github.com/MSpiechowicz/opendeck-logitech-litra-glow.git
 cd opendeck-logitech-litra-glow
 ./build-zip.sh   # builds the binary and copies it into the plugin folder
-ln -s "$PWD/io.github.mspiechowicz.litraglow.sdPlugin" ~/.config/opendeck/plugins/
+ln -s "$PWD/io.github.mspiechowicz.logitech-litra-glow.sdPlugin" ~/.config/opendeck/plugins/
 pkill -x opendeck || true
 setsid opendeck >/dev/null 2>&1 &
 ```
 
 ### Troubleshooting
 
-- **The keys say "No light":** no Litra light is connected. Check with `target/release/litraglow --lights`.
+- **The keys say "No light":** no Litra light is connected. Check with `target/release/logitech-litra-glow --lights`.
 - **The keys say "No access":** see the udev rule under [Requirements](#requirements).
 - **The keys say "Light not found":** the key is set to a light that isn't connected now. Pick another one in the key's settings.
-- **The keys stay on their default images:** the plugin binary did not start. Look at `~/.local/share/opendeck/logs/plugins/io.github.mspiechowicz.litraglow.sdPlugin.log`. A source checkout needs `./build-zip.sh` first, which puts the binary into the plugin folder.
+- **The keys stay on their default images:** the plugin binary did not start. Look at `~/.local/share/opendeck/logs/plugins/io.github.mspiechowicz.logitech-litra-glow.sdPlugin.log`. A source checkout needs `./build-zip.sh` first, which puts the binary into the plugin folder.
 
 ## Releases (automatic)
 
@@ -72,8 +72,8 @@ Every push to `main` that changes the plugin folder, the Rust sources (`src/`, `
 
 ```bash
 cargo test --release            # unit tests + a protocol test (fake OpenDeck, fake lights)
-./build-zip.sh                  # builds the binary, then dist/LitraGlow.zip (version from manifest.json)
-target/release/litraglow --lights   # the lights the plugin finds and their state
+./build-zip.sh                  # builds the binary, then dist/LogitechLitraGlow.zip (version from manifest.json)
+target/release/logitech-litra-glow --lights   # the lights the plugin finds and their state
 tools/make-icons.sh             # writes every icon SVG from the renderer and renders them to PNG
 python3 tools/next-version.py   # prints the version the next release would get
 ```

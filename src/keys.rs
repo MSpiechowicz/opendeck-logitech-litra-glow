@@ -7,7 +7,7 @@ use serde_json::{Map, Value, json};
 use crate::litra::{Cmd, Light, Snapshot, percent_to_lumen, snap_kelvin};
 use crate::render::{self, Anim, Model, PRESS_MS, kelvin_level};
 
-pub const PREFIX: &str = "io.github.mspiechowicz.litraglow.";
+pub const PREFIX: &str = "io.github.mspiechowicz.logitech-litra-glow.";
 
 /// The settings a key starts with.
 pub fn defaults(action: &str) -> Map<String, Value> {

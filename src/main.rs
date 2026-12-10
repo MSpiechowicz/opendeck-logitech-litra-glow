@@ -1,4 +1,4 @@
-//! Litra Glow for OpenDeck: on / off / toggle, brightness and colour temperature keys
+//! Logitech Litra Glow for OpenDeck: on / off / toggle, brightness and colour temperature keys
 //! and dials for Logitech Litra lights.
 //!
 //! Built on the OpenAction API crate. Frames are SVGs pushed with setImage. The lights
@@ -295,17 +295,17 @@ macro_rules! actions {
 }
 
 actions! {
-	Toggle = "io.github.mspiechowicz.litraglow.toggle",
-	On = "io.github.mspiechowicz.litraglow.on",
-	Off = "io.github.mspiechowicz.litraglow.off",
-	BrightnessUp = "io.github.mspiechowicz.litraglow.briup",
-	BrightnessDown = "io.github.mspiechowicz.litraglow.bridn",
-	Warmer = "io.github.mspiechowicz.litraglow.warmer",
-	Cooler = "io.github.mspiechowicz.litraglow.cooler",
-	SetBrightness = "io.github.mspiechowicz.litraglow.setbri",
-	SetTemperature = "io.github.mspiechowicz.litraglow.settemp",
-	BrightnessDial = "io.github.mspiechowicz.litraglow.dialbri",
-	TemperatureDial = "io.github.mspiechowicz.litraglow.dialtemp",
+	Toggle = "io.github.mspiechowicz.logitech-litra-glow.toggle",
+	On = "io.github.mspiechowicz.logitech-litra-glow.on",
+	Off = "io.github.mspiechowicz.logitech-litra-glow.off",
+	BrightnessUp = "io.github.mspiechowicz.logitech-litra-glow.briup",
+	BrightnessDown = "io.github.mspiechowicz.logitech-litra-glow.bridn",
+	Warmer = "io.github.mspiechowicz.logitech-litra-glow.warmer",
+	Cooler = "io.github.mspiechowicz.logitech-litra-glow.cooler",
+	SetBrightness = "io.github.mspiechowicz.logitech-litra-glow.setbri",
+	SetTemperature = "io.github.mspiechowicz.logitech-litra-glow.settemp",
+	BrightnessDial = "io.github.mspiechowicz.logitech-litra-glow.dialbri",
+	TemperatureDial = "io.github.mspiechowicz.logitech-litra-glow.dialtemp",
 }
 
 /// Frames for keys that animate (a press, a hold, the ring easing in).
@@ -350,7 +350,7 @@ impl log::Log for StderrLog {
 	}
 	fn log(&self, r: &log::Record) {
 		if self.enabled(r.metadata()) {
-			eprintln!("[litraglow] {}: {}", r.level(), r.args());
+			eprintln!("[logitech-litra-glow] {}: {}", r.level(), r.args());
 		}
 	}
 	fn flush(&self) {}

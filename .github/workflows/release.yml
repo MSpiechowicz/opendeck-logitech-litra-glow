@@ -45,7 +45,7 @@ jobs:
           for target in x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu; do
             cargo build --release --locked --target "$target"
             mkdir -p "$(ls -d *.sdPlugin)/$target/bin"
-            cp "target/$target/release/litraglow" "$(ls -d *.sdPlugin)/$target/bin/"
+            cp "target/$target/release/logitech-litra-glow" "$(ls -d *.sdPlugin)/$target/bin/"
           done
 
       - name: Work out the next version

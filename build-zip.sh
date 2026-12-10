@@ -12,7 +12,7 @@ if [ -z "$SKIP_BUILD" ]; then
   cargo build --release --locked
   TARGET="$(rustc -vV | sed -n 's/^host: //p')"
   mkdir -p "$SRC/$TARGET/bin"
-  cp target/release/litraglow "$SRC/$TARGET/bin/litraglow"
+  cp target/release/logitech-litra-glow "$SRC/$TARGET/bin/logitech-litra-glow"
 fi
 NAME="$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['Name'].replace(' ', ''))" "$SRC/manifest.json")"
 OUT="dist/$NAME.zip"

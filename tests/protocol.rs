@@ -13,7 +13,7 @@ use tokio_tungstenite::{WebSocketStream, accept_async, tungstenite::Message};
 
 type Ws = WebSocketStream<tokio::net::TcpStream>;
 
-const PREFIX: &str = "io.github.mspiechowicz.litraglow";
+const PREFIX: &str = "io.github.mspiechowicz.logitech-litra-glow";
 
 async fn recv(ws: &mut Ws) -> Value {
 	loop {
@@ -84,14 +84,14 @@ async fn wait_for_log(log: &Path, line: &str) {
 
 #[tokio::test]
 async fn talks_openaction() {
-	let tmp = std::env::temp_dir().join(format!("litraglow-test-{}", std::process::id()));
+	let tmp = std::env::temp_dir().join(format!("logitech-litra-glow-test-{}", std::process::id()));
 	std::fs::create_dir_all(&tmp).unwrap();
 	let log = tmp.join("lights.log");
 
 	let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
 	let port = listener.local_addr().unwrap().port().to_string();
 	let info = json!({ "application": { "platform": "linux", "version": "test" }, "plugin": { "uuid": "x", "version": "0" }, "devices": [] });
-	let mut child = tokio::process::Command::new(env!("CARGO_BIN_EXE_litraglow"))
+	let mut child = tokio::process::Command::new(env!("CARGO_BIN_EXE_logitech-litra-glow"))
 		.args(["-port", &port, "-pluginUUID", PREFIX, "-registerEvent", "registerPlugin", "-info"])
 		.arg(info.to_string())
 		.env("LITRA_FAKE", "2")

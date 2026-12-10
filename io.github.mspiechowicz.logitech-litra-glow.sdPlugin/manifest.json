@@ -1,17 +1,17 @@
 {
-  "Name": "Litra Glow",
+  "Name": "Logitech Litra Glow",
   "Description": "Control Logitech Litra Glow (and Litra Beam) lights: on, off, toggle, brightness and colour temperature keys, and dials. Keys show the live state of the lights. Linux, native binary, nothing else to install.",
   "Author": "frogius",
   "Version": "1.0.0",
   "Icon": "icon",
-  "Category": "Litra Glow",
+  "Category": "Logitech Litra Glow",
   "CategoryIcon": "icon",
   "SDKVersion": 2,
   "CodePaths": {
-    "x86_64-unknown-linux-gnu": "x86_64-unknown-linux-gnu/bin/litraglow",
-    "aarch64-unknown-linux-gnu": "aarch64-unknown-linux-gnu/bin/litraglow"
+    "x86_64-unknown-linux-gnu": "x86_64-unknown-linux-gnu/bin/logitech-litra-glow",
+    "aarch64-unknown-linux-gnu": "aarch64-unknown-linux-gnu/bin/logitech-litra-glow"
   },
-  "CodePathLin": "x86_64-unknown-linux-gnu/bin/litraglow",
+  "CodePathLin": "x86_64-unknown-linux-gnu/bin/logitech-litra-glow",
   "Software": {
     "MinimumVersion": "6.0"
   },
@@ -24,7 +24,7 @@
   "Actions": [
     {
       "Name": "Toggle",
-      "UUID": "io.github.mspiechowicz.litraglow.toggle",
+      "UUID": "io.github.mspiechowicz.logitech-litra-glow.toggle",
       "Icon": "icons/toggle",
       "Tooltip": "Turn the light(s) on or off.",
       "Controllers": [
@@ -43,7 +43,7 @@
     },
     {
       "Name": "Light On",
-      "UUID": "io.github.mspiechowicz.litraglow.on",
+      "UUID": "io.github.mspiechowicz.logitech-litra-glow.on",
       "Icon": "icons/on",
       "Tooltip": "Turn the light(s) on.",
       "Controllers": [
@@ -62,7 +62,7 @@
     },
     {
       "Name": "Light Off",
-      "UUID": "io.github.mspiechowicz.litraglow.off",
+      "UUID": "io.github.mspiechowicz.logitech-litra-glow.off",
       "Icon": "icons/off",
       "Tooltip": "Turn the light(s) off.",
       "Controllers": [
@@ -81,7 +81,7 @@
     },
     {
       "Name": "Brightness Up",
-      "UUID": "io.github.mspiechowicz.litraglow.briup",
+      "UUID": "io.github.mspiechowicz.logitech-litra-glow.briup",
       "Icon": "icons/briup",
       "Tooltip": "Make the light(s) brighter. Hold to keep going.",
       "Controllers": [
@@ -100,7 +100,7 @@
     },
     {
       "Name": "Brightness Down",
-      "UUID": "io.github.mspiechowicz.litraglow.bridn",
+      "UUID": "io.github.mspiechowicz.logitech-litra-glow.bridn",
       "Icon": "icons/bridn",
       "Tooltip": "Make the light(s) dimmer. Hold to keep going.",
       "Controllers": [
@@ -119,7 +119,7 @@
     },
     {
       "Name": "Temperature Down (warmer)",
-      "UUID": "io.github.mspiechowicz.litraglow.warmer",
+      "UUID": "io.github.mspiechowicz.logitech-litra-glow.warmer",
       "Icon": "icons/warmer",
       "Tooltip": "Make the light warmer (lower kelvin). Hold to keep going.",
       "Controllers": [
@@ -138,7 +138,7 @@
     },
     {
       "Name": "Temperature Up (cooler)",
-      "UUID": "io.github.mspiechowicz.litraglow.cooler",
+      "UUID": "io.github.mspiechowicz.logitech-litra-glow.cooler",
       "Icon": "icons/cooler",
       "Tooltip": "Make the light cooler (higher kelvin). Hold to keep going.",
       "Controllers": [
@@ -157,7 +157,7 @@
     },
     {
       "Name": "Set Brightness",
-      "UUID": "io.github.mspiechowicz.litraglow.setbri",
+      "UUID": "io.github.mspiechowicz.logitech-litra-glow.setbri",
       "Icon": "icons/setbri",
       "Tooltip": "Set the light(s) to one brightness and turn them on.",
       "Controllers": [
@@ -176,7 +176,7 @@
     },
     {
       "Name": "Set Temperature",
-      "UUID": "io.github.mspiechowicz.litraglow.settemp",
+      "UUID": "io.github.mspiechowicz.logitech-litra-glow.settemp",
       "Icon": "icons/settemp",
       "Tooltip": "Set the light(s) to one colour temperature and turn them on.",
       "Controllers": [
@@ -195,7 +195,7 @@
     },
     {
       "Name": "Brightness Dial",
-      "UUID": "io.github.mspiechowicz.litraglow.dialbri",
+      "UUID": "io.github.mspiechowicz.logitech-litra-glow.dialbri",
       "Icon": "icons/dialbri",
       "Tooltip": "Turn to change the brightness, press to turn the light(s) on or off.",
       "Controllers": [
@@ -214,7 +214,7 @@
     },
     {
       "Name": "Temperature Dial",
-      "UUID": "io.github.mspiechowicz.litraglow.dialtemp",
+      "UUID": "io.github.mspiechowicz.logitech-litra-glow.dialtemp",
       "Icon": "icons/dialtemp",
       "Tooltip": "Turn to change the colour temperature, press to turn the light(s) on or off.",
       "Controllers": [
